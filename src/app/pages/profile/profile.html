@@ -1,0 +1,23 @@
+<p>profile works!</p>
+
+<input type="text" (input)="getdetail($event)">
+<hr>
+<table>
+    <thead>
+        <th>id</th>
+        <th>Name</th>
+    </thead>
+    <tbody>
+
+    </tbody>
+    @for(user of filterRecord();track user.id)
+    {
+    <tr>
+        <td>{{user.id}}</td>
+        <td>{{user.name}}</td>
+
+    </tr>
+    }@empty {
+        no record found
+    }
+</table>

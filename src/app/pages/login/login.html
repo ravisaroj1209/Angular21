@@ -1,0 +1,19 @@
+<div class="container">
+    <div class="row">
+        <h1>welcome to logins</h1>
+        <div class="col-md-6">
+
+
+            userid:
+
+            <input type="text" class="form-control" [value]="userid()" (input)="userid.set($event.target.value)">
+            password:
+            
+            <input type="password" class="form-control" [value]="password()"
+                (input)="password.set($event.target.value)">
+
+            <button (click)="loignfn()">Login</button>
+            <p style="color:red"> {{ errorMessage() }} </p>
+        </div>
+    </div>
+</div>

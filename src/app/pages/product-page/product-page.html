@@ -1,0 +1,42 @@
+<div class="product-container">
+  @for(product of getAllProduct(); track product.id)
+  {
+    <div class="product-card" routerLink="/singleProductDetail" [queryParams]="{id:product.id}">
+      <div class="product-header">
+        
+        <h3>{{ product.title }}</h3>
+        <span class="product-id">#{{ product.id }}</span>
+      </div>
+
+      <div class="product-body">
+        <div>
+            <p>
+          <strong>Category:</strong>
+          {{ product.category }}
+        </p>
+
+        <p>
+          <strong>Price:</strong>
+          ₹{{ product.price }}
+        </p>
+
+        <p>
+          <strong>Discount:</strong>
+          {{ product.discountPercentage }}%
+        </p>
+        </div>
+        <div>
+        
+        <img [src]="product?.thumbnail" [alt]="product?.title">
+        </div>
+      </div>
+
+       <button class="btn-view"  routerLink="/singleProductDetail" [queryParams]="{id:product.id}">
+        View Details
+      </button>
+      <!-- <button routerLink="/singleProductDetail/{{product.id}}">by view param</button>
+     
+      <button [routerLink]="['/singleProductDetail',product.id]">by1 view param</button> -->
+    </div>
+  }
+</div>

@@ -1,0 +1,134 @@
+
+
+<!-- <app-childheader></app-childheader>
+<router-outlet></router-outlet>
+
+<button routerLink="/about" [queryParams]="{id:1}" > go to about</button>
+<br>
+<button routerLink="/about" [queryParams]="{id:2}" > go to about</button>
+
+
+
+<hr>
+<button [routerLink]="['/profile', 1]" > go to profile aa</button>
+<br>
+<button routerLink="/profile/2"  > go to profile</button>
+
+<button (click)="loaduserdetails()"> load data</button>
+<ng-container #Udata></ng-container>
+
+<div>
+    usename:{{userform.value.name}}
+    <br>
+    age:{{userform.value.age}}
+    <br>
+    groupname:{{userform.value.groupname}}
+</div> -->
+<!-- 
+<form [formGroup]="userform" (ngSubmit)="login()" method="post">
+<input type="text" formControlName="name">
+@if(Uname?.hasError('required')&& Uname?.touched)
+{
+    <span> required name</span>
+}
+<input type="text" formControlName="age">
+@if(Uage?.hasError('required') && Uage?.touched )
+{
+    <span> required age</span>
+}
+@if((Uage?.hasError('min') || Uage?.hasError('max')) && Uage?.touched){
+    <span> enter age between 20 to 50</span>
+}
+@if(Uage?.hasError('pattern') && Uage?.touched )
+{
+    <span> not a valid number</span>
+}
+<input type="text" formControlName="groupname">
+<input type="text" formControlName="email">
+@if(Uemail?.hasError('required') && Uemail?.touched )
+{
+    <span> required email</span>
+}
+
+@if(Uemail?.errors?.['email'] && Uemail?.touched)
+{
+    <span> invalid email</span>
+}
+<button [disabled]="userform.invalid">submit</button>
+<button (click)="reset()">reset</button>
+</form> -->
+
+<form [formGroup]="userform" (ngSubmit)="login()" class="form-container">
+
+  <h2>User Registration</h2>
+
+  <!-- NAME -->
+  <div class="form-group">
+    <label>Name</label>
+    <input type="text" formControlName="name" placeholder="Enter your name">
+
+    @if(Uname?.touched)
+    {
+      @if(Uname?.hasError('required'))
+      {
+        <span class="error">Name is required</span>
+      }
+    }
+  </div>
+
+  <!-- AGE -->
+  <div class="form-group">
+    <label>Age</label>
+    <input type="text" formControlName="age" placeholder="Enter age" (input)="oninputset($event)">
+
+    @if(Uage?.touched)
+    {
+      @if(Uage?.hasError('required'))
+      {
+        <span class="error">Age is required</span>
+      }
+
+      @else if(Uage?.hasError('pattern'))
+      {
+        <span class="error">Only numbers allowed</span>
+      }
+
+      @else if(Uage?.hasError('min') || Uage?.hasError('max'))
+      {
+        <span class="error">Age must be between 20 and 50</span>
+      }
+    }
+  </div>
+
+  <!-- GROUP -->
+  <div class="form-group">
+    <label>Group</label>
+    <input type="text" formControlName="groupname">
+  </div>
+
+  <!-- EMAIL -->
+  <div class="form-group">
+    <label>Email</label>
+    <input type="text" formControlName="email" placeholder="Enter email">
+
+    @if(Uemail?.touched)
+    {
+      @if(Uemail?.hasError('required'))
+      {
+        <span class="error">Email is required</span>
+      }
+
+      @if(Uemail?.hasError('email'))
+      {
+        <span class="error">Invalid email format</span>
+      }
+    }
+  </div>
+
+  <!-- BUTTONS -->
+  <div class="btn-group">
+    <button type="submit" [disabled]="userform.invalid">Submit</button>
+    <button type="button" (click)="reset()" class="reset-btn">Reset</button>
+  </div>
+
+</form>

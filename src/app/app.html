@@ -1,0 +1,252 @@
+<div class="col-md-12" style="display: flex;direction: row; text-align: center;font-size: 30px; height: 40px;justify-content: center; width: 100%; color: white;font-weight: 200;background-color: purple;">
+  <div style="width: 85%;"> welcome to angular</div>
+  <div >
+    {{today() | date:'dd/MM/yyyy'}}
+  </div>
+</div>
+
+<!-- <div>
+  <label [innerText]="data()"></label>
+  <br>
+  <label [innerText]="age">
+
+  </label>
+  <br>{{age}}
+  <br>
+  <input (input)="updatefn($event)">
+  <br>
+  <input [value]="data()" (input)="data.set($event.target.value)">
+
+  <br>
+<input  [ngModel]="age" > 
+  <input (ngModelChange)="age =$event" [ngModel]="age">
+  <hr />
+  <label [innerText]="selectata()"></label>
+  <label [innerText]="selectataValue()"></label>
+  <br>
+  <select (change)="changfnd($event)">
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+
+  </select>
+</div>
+
+<hr />
+<div>
+  <h1 [innerText]="counter()"> </h1>
+  <p>Count: {{ counter() }}</p> 
+
+  <div class="container">
+    <div class="row">
+      <div class="d-flex gap-2">
+
+        <button (click)="decrease()">-</button>
+
+        <button (click)="reset()">Reset</button>
+
+        <button (click)="increase()">+</button>
+
+      </div>
+
+
+    </div>
+  </div>
+</div>
+
+<hr />
+
+
+
+<hr>
+@if(isshow())
+{
+<button (click)="isshow.set(false)">hide</button>
+}
+@else {
+<button (click)="isshow.set(true)">show</button>
+}
+
+
+<hr>
+<select name="" id="" (change)="handleselect($event)">
+  <option value="notstarted">not started</option>
+  <option value="started">started</option>
+  <option value="pending">pending</option>
+  <option value="sucess">sucess</option>
+</select>
+
+@if(status()=="started")
+{
+<span style="color: rgb(189, 78, 78);">{{selecteddata()}}</span>
+
+}
+@else if(status()=="pending") {
+<span style="color: yellow;">{{selecteddata()}}</span>
+
+}
+@else if(status()=="sucess") {
+<span style="color: green;">{{selecteddata()}}</span>
+
+}
+@else {
+<span style="color: black;">{{selecteddata()}}</span>
+}
+
+
+
+<hr>
+<ul>
+
+  @for(user of users(); track user)
+  {
+  <li>{{user}}</li>
+  }
+</ul>
+<hr>
+<ul>
+
+  @for(user of userDetails(); track user.id)
+  {
+  <li [style.backgroundColor]="$odd?'#ccc':'#fff'">
+    {{$index}}{{user.id}} {{user.mobile}}
+
+    @switch (user.id) {
+    @case (4) {
+    <span> completed</span>
+    }
+
+    @default {
+    <span>not started</span>
+    }
+    }
+
+    @if(user.id==4)
+    {
+    <span style="color:red">Admin</span>
+    }
+    @else{
+    <span style="color:green">user</span>
+    }
+
+  </li>
+  <span>@if($count==$index+1){
+    total row ={{$count}}
+    }</span>
+
+  }
+
+
+</ul>
+
+<hr>
+@switch (isswitch()) {
+@case ('completed') {
+<span> completed</span>
+}
+@case ('started') {
+<span> started</span>
+}
+@default {
+<span>not started</span>
+}
+}
+
+<hr>
+<div>
+  <h1>{{userdata().name}}</h1>
+  <input type="text" [value]="userdata().name" (input)="userdataupdate('name',$event.target.value)">
+  <h1>{{userdata().email}}</h1>
+  <input type="text" [value]="userdata().email" (input)="userdataupdate('email',$event.target.value)">
+
+
+</div> 
+
+<div>
+
+  @if(islogin())
+  {
+
+count
+
+  <button (click)="handlelogin(false)">log out</button>
+  }
+  @else {
+  <div class="container">
+    <div class="row">
+      <h1>welcome to login</h1>
+      <div class="col-md-6">
+
+
+        userid:
+
+        <input type="text" class="form-control" [value]="userid()" (input)="userid.set($event.target.value)">
+        password:
+
+        <input type="password" class="form-control" [value]="password()" (input)="password.set($event.target.value)">
+
+        <button (click)="loignfn()">Login</button>
+        <p style="color:red" > {{ errorMessage() }} </p>
+      </div>
+    </div>
+    </div>
+     <button (click)="handlelogin(true)">log in</button> 
+    }
+
+  </div>
+  -->
+
+  <!-- getter and setter -->
+
+  <!-- userName: {{uName}}
+  <br>
+  <input type="text" [(ngModel)]="uName">
+
+  <hr>
+  userName:{{userDe}}
+  <br>
+   <input type="text" [(ngModel)]="userDe"> -->
+
+
+   <!-- To Do List -->
+
+
+   <!-- item: <input type="text" (input)="itemName.set($event.target.value)" >
+   <button (click)="additem()"> add item</button>
+<ul>
+  @for(ite of items();track ite.id)
+  {
+    <li>{{$index+1}} {{ite.itemName_}} <span> <button (click)="delete(ite.id)">delete</button></span></li>
+  } @empty {
+    <span>no item</span>
+  }
+   </ul> -->
+   <!-- <app-login [userNamenew]="newuser()"></app-login> -->
+ <!-- <h1>this is from parent to child</h1>
+   <input type="text" (input)="newuser.set($event.target.value)">
+   <button (click)="addnewitem()">add new</button>
+
+ @for(i of details();track i)
+{
+ 
+
+<app-login [usernew]="i" (deleteUser)="deleteuser($event)" ></app-login>
+
+}  -->
+  
+<!-- display count 
+<app-displaycount></app-displaycount>
+    <hr>
+    control count
+    <app-control-count></app-control-count> -->
+
+
+    <!-- custom pipe -->
+
+    <!-- <h1>{{userValue() | trimtext:4}} </h1>
+    <h1>{{currencyValue() | currencyConverter:4 | currency:'INR'}} </h1> -->
+
+    <app-header></app-header>
+   <router-outlet></router-outlet>
+    <!-- <app-login></app-login> -->
+

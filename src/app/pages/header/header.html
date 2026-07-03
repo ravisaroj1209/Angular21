@@ -1,0 +1,15 @@
+<ul class="navbar">
+  <li><a routerLink="home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a></li>
+  
+  @if (auth.isloggedIn()) {
+    <li><a routerLink="profile" routerLinkActive="active">Profile</a></li>
+      <li><a routerLink="product" routerLinkActive="active">product</a></li>
+  <li><a routerLink="about" routerLinkActive="active">About</a></li>
+  <li><a routerLink="logout" routerLinkActive="active">log out</a></li>
+
+  }@else {
+<li><a routerLink="" routerLinkActive="active">login</a></li>
+  }
+  
+  
+</ul>

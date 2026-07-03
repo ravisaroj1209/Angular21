@@ -1,0 +1,22 @@
+<h1>about page</h1>
+
+
+<table>
+    <thead>
+        <th>id</th>
+        <th>Name</th>
+    </thead>
+    <tbody>
+
+    </tbody>
+    @for(user of filteredUsers();track user.id)
+    {
+    <tr>
+        <td>{{user.id}}</td>
+        <td>{{user.name}}</td>
+
+    </tr>
+    }@empty {
+        no record found
+    }
+</table>

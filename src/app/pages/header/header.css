@@ -1,0 +1,36 @@
+.navbar {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  padding: 12px 20px;
+  margin: 0;
+  background: #1e293b; /* dark blue */
+  border-radius: 8px;
+}
+
+.navbar li {
+  display: inline;
+}
+
+.navbar li a {
+  text-decoration: none;
+  color: #e2e8f0;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+/* Hover effect */
+.navbar li a:hover {
+  background-color: #334155;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+/* Active route */
+.navbar li a.active {
+  background-color: #3b82f6;
+  color: #ffffff;
+}

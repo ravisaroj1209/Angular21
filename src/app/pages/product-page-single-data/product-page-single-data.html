@@ -1,0 +1,135 @@
+@if(bindSingleProduct())
+{
+<div class="product-container">
+
+    <div class="product-image-section">
+        <img
+            [src]="bindSingleProduct()?.thumbnail"
+            [alt]="bindSingleProduct()?.title">
+
+        <div class="tags">
+            @for(tag of bindSingleProduct()?.tags; track tag)
+            {
+                <span class="tag">{{tag}}</span>
+            }
+        </div>
+    </div>
+
+    <div class="product-info-section">
+
+        <h1>{{bindSingleProduct()?.id}}.{{bindSingleProduct()?.title}}</h1>
+
+        <p class="category">
+            {{bindSingleProduct()?.category}}
+        </p>
+
+        <p class="description">
+            {{bindSingleProduct()?.description}}
+        </p>
+
+        <div class="price-box">
+            <h2>₹ {{bindSingleProduct()?.price}}</h2>
+
+            <span class="discount">
+                {{bindSingleProduct()?.discountPercentage}}% OFF
+            </span>
+        </div>
+
+        <div class="details">
+
+            <p>
+                <strong>Brand :</strong>
+                {{bindSingleProduct()?.brand}}
+            </p>
+
+            <p>
+                <strong>Rating :</strong>
+                ⭐ {{bindSingleProduct()?.rating}}
+            </p>
+
+            <p>
+                <strong>Stock :</strong>
+                {{bindSingleProduct()?.stock}}
+            </p>
+
+            <p>
+                <strong>SKU :</strong>
+                {{bindSingleProduct()?.sku}}
+            </p>
+
+            <p>
+                <strong>Weight :</strong>
+                {{bindSingleProduct()?.weight}} kg
+            </p>
+
+            <p>
+                <strong>Availability :</strong>
+                {{bindSingleProduct()?.availabilityStatus}}
+            </p>
+
+            <p>
+                <strong>Shipping :</strong>
+                {{bindSingleProduct()?.shippingInformation}}
+            </p>
+
+            <p>
+                <strong>Warranty :</strong>
+                {{bindSingleProduct()?.warrantyInformation}}
+            </p>
+
+            <p>
+                <strong>Return Policy :</strong>
+                {{bindSingleProduct()?.returnPolicy}}
+            </p>
+
+        </div>
+
+        <button class="btn-cart">
+            Add To Cart
+        </button>
+
+    </div>
+
+</div>
+
+<div class="dimension-section">
+
+    <h2>Product Dimensions</h2>
+
+    <table>
+        <tr>
+            <th>Width</th>
+            <th>Height</th>
+            <th>Depth</th>
+        </tr>
+
+        <tr>
+            <td>{{bindSingleProduct()?.dimensions?.width}}</td>
+            <td>{{bindSingleProduct()?.dimensions?.height}}</td>
+            <td>{{bindSingleProduct()?.dimensions?.depth}}</td>
+        </tr>
+    </table>
+
+</div>
+
+<div class="review-section">
+
+    <h2>Customer Reviews</h2>
+
+    @for(review of bindSingleProduct()?.reviews; track review)
+    {
+    <div class="review-card">
+
+        <h4>{{review.reviewerName}}</h4>
+
+        <p>⭐ {{review.rating}}</p>
+
+        <p>{{review.comment}}</p>
+
+        <small>{{review.date }}</small>
+
+    </div>
+    }
+
+</div>
+}
